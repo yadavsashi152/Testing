@@ -1,0 +1,41 @@
+services:
+  lms_db:
+    build: ./database
+    container_name: lms_db
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: lms_db
+    volumes:
+      - lms-mysql-data:/var/lib/mysql
+    networks:
+      - lms-net
+
+  lms_backend:
+    build: ./backend
+    container_name: lms_backend
+    depends_on:
+      - lms_db
+    environment:
+      DB_HOST: lms_db
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: rootpassword
+      DB_NAME: lms_db
+    networks:
+      - lms-net
+
+  lms_frontend:
+    build: ./frontend
+    container_name: lms_frontend
+    depends_on:
+      - lms_backend
+    ports:
+      - "8081:80"
+    networks:
+      - lms-net
+
+volumes:
+  lms-mysql-data:
+
+networks:
+  lms-net:
