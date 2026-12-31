@@ -28,7 +28,7 @@ services:
     image: yadavsashi152/lmss_frontend:latest
     container_name: lmss_frontend
     depends_on:
-      - lmss_backend
+      - lms_backend
     ports:
       - "8080:80"
     networks:
