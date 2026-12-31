@@ -1,6 +1,6 @@
 services:
   lms_db:
-    image: yadavsashi152/lmss_db:1.0
+    image: yadavsashi152/lmss_db:latest
     container_name: lmss_db
     environment:
       MYSQL_ROOT_PASSWORD: rootpassword
@@ -11,7 +11,7 @@ services:
       - lms-net
 
   lms_backend:
-    image: yadavsashi152/lmss_backend:1.0
+    image: yadavsashi152/lmss_backend:latest
     container_name: lmss_backend
     depends_on:
       - lms_db
@@ -25,7 +25,7 @@ services:
       - lms-net
 
   lms_frontend:
-    image: yadavsashi152/lmss_frontend:1.0
+    image: yadavsashi152/lmss_frontend:latest
     container_name: lmss_frontend
     depends_on:
       - lmss_backend
