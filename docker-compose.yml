@@ -1,7 +1,7 @@
 services:
   lms_db:
-    image: yadavsashi152/lms_db:1.0
-    container_name: lms_db
+    image: yadavsashi152/LMS_database:1.0
+    container_name: LMS_database
     environment:
       MYSQL_ROOT_PASSWORD: rootpassword
       MYSQL_DATABASE: lms_db
@@ -11,8 +11,8 @@ services:
       - lms-net
 
   lms_backend:
-    image: yadavsashi152/lms_backend:1.0
-    container_name: lms_backend
+    image: yadavsashi152/LMS_backend:1.0
+    container_name: LMS_backend
     depends_on:
       - lms_db
     environment:  
@@ -25,10 +25,10 @@ services:
       - lms-net
 
   lms_frontend:
-    image: yadavsashi152/lms_frontend:1.0
-    container_name: lms_frontend
+    image: yadavsashi152/LMS_frontend:1.0
+    container_name: LMS_frontend
     depends_on:
-      - lms_backend
+      - LMS_backend
     ports:
       - "8080:80"
     networks:
